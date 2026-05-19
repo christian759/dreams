@@ -80,5 +80,65 @@ data class BrushProfile(
             opacityDynamics = PropertyDynamics(DynamicSource.PRESSURE, 0.1f, 1.0f),
             scatter = ScatterSettings(enabled = true, scatterX = 25f, scatterY = 25f, source = DynamicSource.PRESSURE)
         )
+
+        val CharcoalChalk = BrushProfile(
+            id = "charcoal_chalk",
+            name = "Charcoal Chalk",
+            size = 18f,
+            spacing = 0.25f,
+            flow = 0.8f,
+            opacity = 0.7f,
+            sizeDynamics = PropertyDynamics(DynamicSource.PRESSURE, 0.4f, 1.0f),
+            opacityDynamics = PropertyDynamics(DynamicSource.PRESSURE, 0.2f, 0.9f),
+            scatter = ScatterSettings(enabled = true, scatterX = 6.0f, scatterY = 6.0f, source = DynamicSource.PRESSURE)
+        )
+
+        val Calligraphy = BrushProfile(
+            id = "calligraphy",
+            name = "Calligraphy",
+            size = 15f,
+            spacing = 0.02f,
+            flow = 1.0f,
+            opacity = 1.0f,
+            sizeDynamics = PropertyDynamics(DynamicSource.VELOCITY, 0.1f, 1.5f),
+            opacityDynamics = PropertyDynamics(DynamicSource.NONE, 1.0f, 1.0f),
+            flowDynamics = PropertyDynamics(DynamicSource.NONE, 1.0f, 1.0f)
+        )
+
+        val Watercolor = BrushProfile(
+            id = "watercolor",
+            name = "Watercolor",
+            size = 35f,
+            spacing = 0.12f,
+            flow = 0.4f,
+            opacity = 0.3f,
+            sizeDynamics = PropertyDynamics(DynamicSource.PRESSURE, 0.7f, 1.3f),
+            opacityDynamics = PropertyDynamics(DynamicSource.PRESSURE, 0.3f, 0.8f),
+            flowDynamics = PropertyDynamics(DynamicSource.VELOCITY, 0.2f, 0.6f)
+        )
+
+        val NeonGlow = BrushProfile(
+            id = "neon_glow",
+            name = "Neon Glow",
+            size = 24f,
+            spacing = 0.05f,
+            flow = 0.9f,
+            opacity = 0.8f,
+            sizeDynamics = PropertyDynamics(DynamicSource.PRESSURE, 0.3f, 1.2f),
+            opacityDynamics = PropertyDynamics(DynamicSource.PRESSURE, 0.5f, 1.0f),
+            scatter = ScatterSettings(enabled = false)
+        )
+
+        val PixelInk = BrushProfile(
+            id = "pixel_ink",
+            name = "Pixel Ink",
+            size = 3f,
+            spacing = 0.05f,
+            flow = 1.0f,
+            opacity = 1.0f,
+            sizeDynamics = PropertyDynamics(DynamicSource.NONE, 1.0f, 1.0f),
+            opacityDynamics = PropertyDynamics(DynamicSource.NONE, 1.0f, 1.0f),
+            flowDynamics = PropertyDynamics(DynamicSource.NONE, 1.0f, 1.0f)
+        )
     }
 }

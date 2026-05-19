@@ -3,9 +3,7 @@ package com.ceo3.dreams
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -20,6 +18,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.font.FontWeight
 import com.ceo3.dreams.core.model.*
 import com.ceo3.dreams.core.ui.components.ColorWheel
 import com.ceo3.dreams.core.ui.theme.DreamsColorScheme
@@ -50,18 +49,20 @@ fun App() {
 
             // 2. High-End Floating HUD Panels (Overlay Layer)
             
-            // Left Column: Brush settings & History Action Panel
-            Box(
+            // Left Column: Toolbar + Expandable Brush Settings Panel
+            Row(
                 modifier = Modifier
                     .align(Alignment.CenterStart)
-                    .padding(start = 16.dp)
-                    .width(76.dp)
+                    .padding(start = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
+                // Toolbar Card (Tool selection & Undo/Redo)
                 Card(
                     colors = CardDefaults.cardColors(containerColor = DreamsPalette.CosmicDark.copy(alpha = 0.8f)),
                     shape = RoundedCornerShape(24.dp),
                     modifier = Modifier
-                        .fillMaxWidth()
+                        .width(76.dp)
                         .border(1.dp, DreamsPalette.PanelBorder.copy(alpha = 0.5f), RoundedCornerShape(24.dp))
                 ) {
                     Column(
@@ -98,39 +99,6 @@ fun App() {
                             color = DreamsPalette.PanelBorder
                         )
 
-                        // Brush Presets quick select
-                        state.project.brushPresets.forEach { brush ->
-                            val isSelected = state.selectedBrush.id == brush.id
-                            Box(
-                                modifier = Modifier
-                                    .size(42.dp)
-                                    .clip(CircleShape)
-                                    .background(if (isSelected) DreamsPalette.NebulaIndigo.copy(alpha = 0.25f) else Color.Transparent)
-                                    .border(
-                                        width = if (isSelected) 1.5.dp else 0.dp,
-                                        color = if (isSelected) DreamsPalette.NebulaIndigo else Color.Transparent,
-                                        shape = CircleShape
-                                    )
-                                    .clickable { viewModel.onIntent(EditorIntent.SelectBrush(brush)) }
-                                    .padding(4.dp),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = brush.name.first().toString(),
-                                    color = if (isSelected) Color.White else DreamsPalette.MutedText,
-                                    fontSize = 14.sp,
-                                    style = DreamsTypography.Body
-                                )
-                            }
-                        }
-
-                        HorizontalDivider(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 12.dp),
-                            color = DreamsPalette.PanelBorder
-                        )
-
                         // Undo & Redo Actions
                         IconButton(
                             onClick = { viewModel.onIntent(EditorIntent.Undo) },
@@ -152,6 +120,116 @@ fun App() {
                                 contentDescription = "Redo",
                                 tint = if (state.redoStack.isNotEmpty()) Color.White else DreamsPalette.MutedText
                             )
+                        }
+                    }
+                }
+
+                // Expandable Brush Preset and Size Configuration Drawer
+                AnimatedVisibility(
+                    visible = state.activeTool == EditorTool.PEN || state.activeTool == EditorTool.ERASER,
+                    enter = fadeIn(),
+                    exit = fadeOut()
+                ) {
+                    Card(
+                        colors = CardDefaults.cardColors(containerColor = DreamsPalette.CosmicDark.copy(alpha = 0.85f)),
+                        shape = RoundedCornerShape(24.dp),
+                        modifier = Modifier
+                            .width(260.dp)
+                            .border(1.dp, DreamsPalette.PanelBorder.copy(alpha = 0.5f), RoundedCornerShape(24.dp))
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(14.dp)
+                        ) {
+                            Text(
+                                text = "Brushes",
+                                style = DreamsTypography.Headline.copy(fontSize = 16.sp)
+                            )
+                            
+                            // Scrollable list of creative brushes
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(240.dp)
+                                    .verticalScroll(rememberScrollState()),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                state.project.brushPresets.forEach { brush ->
+                                    val isSelected = state.selectedBrush.id == brush.id
+                                    
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .clip(RoundedCornerShape(12.dp))
+                                            .background(if (isSelected) DreamsPalette.NebulaIndigo.copy(alpha = 0.2f) else Color.Transparent)
+                                            .border(
+                                                width = 1.dp,
+                                                color = if (isSelected) DreamsPalette.NebulaIndigo else Color.Transparent,
+                                                shape = RoundedCornerShape(12.dp)
+                                            )
+                                            .clickable { viewModel.onIntent(EditorIntent.SelectBrush(brush)) }
+                                            .padding(horizontal = 12.dp, vertical = 10.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.SpaceBetween
+                                    ) {
+                                        Column(modifier = Modifier.weight(1f)) {
+                                            Text(
+                                                text = brush.name,
+                                                color = if (isSelected) Color.White else DreamsPalette.WhiteText,
+                                                style = DreamsTypography.Body.copy(
+                                                    fontSize = 13.sp, 
+                                                    fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal
+                                                )
+                                            )
+                                            Text(
+                                                text = "${brush.size.toInt()}px · Spacing ${(brush.spacing * 100).toInt()}%",
+                                                color = DreamsPalette.MutedText,
+                                                style = DreamsTypography.Caption.copy(fontSize = 10.sp)
+                                            )
+                                        }
+                                        
+                                        // Visual representation of the brush tip sizing
+                                        Box(
+                                            modifier = Modifier
+                                                .size((brush.size / 2).coerceIn(4f, 16f).dp)
+                                                .clip(CircleShape)
+                                                .background(if (isSelected) DreamsPalette.CosmicPink else DreamsPalette.PanelBorder)
+                                        )
+                                    }
+                                }
+                            }
+
+                            HorizontalDivider(color = DreamsPalette.PanelBorder)
+
+                            // Interactive Size Tuning Slider
+                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Text(
+                                        text = "Brush Size",
+                                        style = DreamsTypography.Subtitle.copy(fontSize = 12.sp)
+                                    )
+                                    Text(
+                                        text = "${state.selectedBrush.size.toInt()} px",
+                                        style = DreamsTypography.Body.copy(fontSize = 12.sp, color = DreamsPalette.AuroraCyan)
+                                    )
+                                }
+                                
+                                Slider(
+                                    value = state.selectedBrush.size,
+                                    onValueChange = { viewModel.onIntent(EditorIntent.UpdateBrushSize(it)) },
+                                    valueRange = 1f..100f,
+                                    colors = SliderDefaults.colors(
+                                        thumbColor = DreamsPalette.CosmicPink,
+                                        activeTrackColor = DreamsPalette.NebulaIndigo,
+                                        inactiveTrackColor = DreamsPalette.PanelBorder
+                                    ),
+                                    modifier = Modifier.height(24.dp)
+                                )
+                            }
                         }
                     }
                 }

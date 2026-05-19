@@ -89,7 +89,16 @@ class EditorViewModel {
                     0xFF6366F1UL, 0xFFEC4899UL, 0xFF14B8A6UL, 0xFFF59E0BUL, 0xFFFFFFFFUL, 0xFF000000UL
                 ))
             ),
-            brushPresets = listOf(BrushProfile.DreamInk, BrushProfile.CloudPencil, BrushProfile.NebulaSpray)
+            brushPresets = listOf(
+                BrushProfile.DreamInk,
+                BrushProfile.CloudPencil,
+                BrushProfile.NebulaSpray,
+                BrushProfile.CharcoalChalk,
+                BrushProfile.Calligraphy,
+                BrushProfile.Watercolor,
+                BrushProfile.NeonGlow,
+                BrushProfile.PixelInk
+            )
         )
         return EditorState(
             project = defaultProject,
