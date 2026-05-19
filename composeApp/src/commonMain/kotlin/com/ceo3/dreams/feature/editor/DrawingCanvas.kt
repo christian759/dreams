@@ -236,8 +236,8 @@ private fun DrawScope.drawStrokeDabs(
                 val scatterIntensity = if (brush.scatter.source == DynamicSource.PRESSURE) {
                     interpPressure
                 } else 1.0f
-                val rx = ((Math.random() * 2) - 1.0).toFloat() * brush.scatter.scatterX * scatterIntensity
-                val ry = ((Math.random() * 2) - 1.0).toFloat() * brush.scatter.scatterY * scatterIntensity
+                val rx = ((kotlin.random.Random.nextDouble() * 2) - 1.0).toFloat() * brush.scatter.scatterX * scatterIntensity
+                val ry = ((kotlin.random.Random.nextDouble() * 2) - 1.0).toFloat() * brush.scatter.scatterY * scatterIntensity
                 dabX += rx
                 dabY += ry
             }

@@ -89,7 +89,7 @@ fun ColorWheel(
                 .fillMaxSize()
                 .pointerInput(Unit) {
                     detectTapGestures { offset ->
-                        handleInput(offset, size.width, size.height) { h, s, v ->
+                        handleInput(offset, size.width.toFloat(), size.height.toFloat()) { h, s, v ->
                             hue = h; saturation = s; value = v
                             updateColor()
                         }
@@ -97,7 +97,7 @@ fun ColorWheel(
                 }
                 .pointerInput(Unit) {
                     detectDragGestures { change, _ ->
-                        handleInput(change.position, size.width, size.height) { h, s, v ->
+                        handleInput(change.position, size.width.toFloat(), size.height.toFloat()) { h, s, v ->
                             hue = h; saturation = s; value = v
                             updateColor()
                         }

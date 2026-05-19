@@ -126,9 +126,9 @@ class EditorViewModel {
         val smoothed = DrawingEngine.smoothPath(simplified, iterations = 2)
 
         _state.update { state ->
-            val strokeColorVal = state.selectedColor.toArgb().toULong()
+            val strokeColorVal = state.selectedColor.value
             val newStroke = Stroke(
-                id = "stroke_${System.currentTimeMillis()}",
+                id = "stroke_${kotlin.random.Random.nextLong()}",
                 points = smoothed,
                 brush = state.selectedBrush,
                 color = strokeColorVal,
@@ -174,7 +174,7 @@ class EditorViewModel {
                 Layer(id = "layer_sketch", name = "Lineart Layer")
             )
             val newFrame = Frame(
-                id = "frame_${System.currentTimeMillis()}",
+                id = "frame_${kotlin.random.Random.nextLong()}",
                 index = nextIndex,
                 layers = defaultLayers
             )

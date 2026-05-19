@@ -104,7 +104,7 @@ fun Modifier.canvasGestures(
                     x = docX,
                     y = docY,
                     pressure = pressure,
-                    timestamp = event.nativeEvent.let { System.currentTimeMillis() } // Time tick
+                    timestamp = touchPoint.uptimeMillis
                 )
 
                 if (touchPoint.changedToDown()) {
