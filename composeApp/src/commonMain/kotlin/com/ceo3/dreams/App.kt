@@ -91,7 +91,7 @@ fun App() {
                             onClick = { viewModel.onIntent(EditorIntent.SelectTool(EditorTool.NAVIGATE)) }
                         )
 
-                        Divider(
+                        HorizontalDivider(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(horizontal = 12.dp),
@@ -124,7 +124,7 @@ fun App() {
                             }
                         }
 
-                        Divider(
+                        HorizontalDivider(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(horizontal = 12.dp),
@@ -252,7 +252,7 @@ fun App() {
                             text = state.project.name,
                             style = DreamsTypography.Headline.copy(fontSize = 16.sp, color = DreamsPalette.WhiteText)
                         )
-                        Divider(
+                        VerticalDivider(
                             modifier = Modifier
                                 .height(16.dp)
                                 .width(1.dp),
